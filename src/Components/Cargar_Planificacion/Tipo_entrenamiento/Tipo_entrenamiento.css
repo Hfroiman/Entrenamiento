@@ -1,0 +1,128 @@
+/* TARJETA PRINCIPAL */
+
+.cargarplanificacion-body > section:nth-child(2) > div {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: #1b2739;
+    border: 1px solid #304764;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* INPUTS */
+
+.tipoentrenamiento,
+.tipo_nombre {
+    width: 100%;
+}
+
+.tipoentrenamiento input,
+.tipo_nombre input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 15px;
+
+    background: #101d30;
+    border: 1px solid #344b68;
+    border-radius: 10px;
+    outline: none;
+
+    color: white;
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.tipoentrenamiento input::placeholder,
+.tipo_nombre input::placeholder {
+    color: #8da0ba;
+}
+
+.tipoentrenamiento input:focus,
+.tipo_nombre input:focus {
+    border-color: #2995ff;
+    box-shadow: 0 0 0 3px rgba(41, 149, 255, 0.15);
+}
+
+/* SEMANAS */
+
+.tipo_semana {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #142237;
+    border: 1px solid #344b68;
+    border-radius: 12px;
+}
+
+/* TITULO SEMANA */
+
+.tipo_semana h3 {
+    grid-column: 1 / -1;
+
+    margin: 0;
+    padding: 9px;
+
+    background: #20528c;
+    border-radius: 8px;
+
+    color: white;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* SERIES, REPETICIONES Y DESCANSO */
+
+.tipo_semana input {
+    margin: 0;
+    padding: 10px 5px;
+
+    background: #1d304a;
+    border: 1px solid #304764;
+    border-radius: 8px;
+
+    color: #c8d8ec;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .cargarplanificacion-body > section:nth-child(2) > div {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .tipoentrenamiento input,
+    .tipo_nombre input {
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .tipo_semana {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .tipo_semana h3 {
+        font-size: 14px;
+    }
+
+    .tipo_semana input {
+        font-size: 11px;
+        padding: 9px 3px;
+    }
+}
