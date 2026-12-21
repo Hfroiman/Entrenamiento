@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+}
+
+.registrarse-body {
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #071a35, #0d3261, #124b85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+.registrarse-body h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.registrarse-body h3 {
+    font-size: 17px;
+    font-weight: 400;
+    color: #a9c8eb;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.registrarse-Datos {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.registrarse-Datos input {
+    width: 100%;
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid #315982;
+    border-radius: 10px;
+    background-color: #102c4d;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.registrarse-Datos input::placeholder {
+    color: #9bb3ce;
+}
+
+.registrarse-Datos input:focus {
+    border-color: #2492ff;
+    box-shadow: 0 0 8px rgba(36, 146, 255, 0.4);
+}
+
+.registrarse- {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.registrarse- button {
+    flex: 1;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.registrarse- button:first-child {
+    background-color: #1685f8;
+    color: white;
+}
+
+.registrarse- button:first-child:hover {
+    background-color: #0066d6;
+    transform: translateY(-2px);
+}
+
+.registrarse- button:last-child {
+    background-color: transparent;
+    border: 1px solid #6b91b9;
+    color: #d5e5f7;
+}
+
+.registrarse- button:last-child:hover {
+    background-color: #1c3d61;
+}
+
+@media (max-width: 480px) {
+    .registrarse-body h1 {
+        font-size: 25px;
+    }
+
+    .registrarse-body h3 {
+        font-size: 15px;
+    }
+
+    .registrarse- {
+        flex-direction: column;
+    }
+
+    .registrarse- button {
+        width: 100%;
+    }
+}
