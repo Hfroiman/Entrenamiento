@@ -1,0 +1,81 @@
+
+.Home-admin-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    gap: 25px;
+}
+
+.Home-admin-body h1 {
+    font-size: 32px;
+    color: white;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.Home-admin-btns {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    gap: 12px;
+}
+
+.Home-admin-btns input {
+    flex: 1;
+    height: 48px;
+    padding: 0 15px;
+    border-radius: 10px;
+    border: 1px solid #315982;
+    background: #102c4d;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.Home-admin-btns input::placeholder {
+    color: #9bb3ce;
+}
+
+.Home-admin-btns input:focus {
+    border-color: #1685f8;
+    box-shadow: 0 0 8px rgba(22, 133, 248, 0.3);
+}
+
+.Home-admin-btns button {
+    padding: 0 25px;
+    border: none;
+    border-radius: 10px;
+    background: #1685f8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.Home-admin-btns button:hover {
+    background: #0066d6;
+    transform: translateY(-2px);
+}
+
+.Home-admin-users {
+    width: 100%;
+    max-width: 850px;
+    margin-top: 15px;
+}
+ 
+@media (max-width: 480px) {
+    .Home-admin-body h1 {
+        font-size: 26px;
+    }
+
+    .Home-admin-btns {
+        flex-direction: column;
+    }
+
+    .Home-admin-btns button {
+        height: 45px;
+    }
+}

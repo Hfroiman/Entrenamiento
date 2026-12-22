@@ -1,0 +1,95 @@
+
+.RutinaUser-body {
+    width: 100%;
+    background: #102c4d;
+    border: 1px solid #315982;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.RutinaUser-user {
+    border-bottom: 1px solid #315982;
+    padding-bottom: 15px;
+}
+
+.RutinaUser-user h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.RutinaUser-meses {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.RutinaUser-btnagregar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.RutinaUser-btnagregar button {
+    background: #1685f8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.RutinaUser-btnagregar button:hover {
+    background: #0066d6;
+    transform: translateY(-2px);
+}
+
+.RutinaUser-btnmeses {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.RutinaUser-btnmeses button {
+    min-height: 65px;
+    background: #173d67;
+    border: 1px solid #376b9e;
+    border-radius: 10px;
+    color: #d5e8ff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.RutinaUser-btnmeses button:hover {
+    background: #1685f8;
+    border-color: #1685f8;
+    color: white;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .RutinaUser-btnmeses {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .RutinaUser-body {
+        padding: 18px;
+    }
+
+    .RutinaUser-btnagregar {
+        justify-content: center;
+    }
+
+    .RutinaUser-btnagregar button {
+        width: 100%;
+    }
+}

@@ -1,20 +1,22 @@
-import './Home.css'
-import { NavLink } from 'react-router-dom'
+import './Home.css';
+import { useState } from 'react';
+import Home_User from "../Home_User/Home_User.jsx";
+import Home_Admin from "../Admin/Home_Admin/Home_Admin.jsx";
 
 const Home = () => {
-    return (
-        <section className='Home-contenedor'>
-            <h1>ENTRENANDO</h1>
-            <section>
-            <button><NavLink to={"/diaseleccionado"}> MES 1</NavLink></button>
-            <button>MES 2</button>
-            <button>MES 3</button>
-            <button>MES 4</button>
-            <button>MES 5</button>
-            <button>MES 6</button>
-            </section>
-        </section>
-    )
-}
+  const [usuario, setUsuario] = useState(true);
 
-export default Home
+  return (
+    <div className="home-body">
+      <section className="home-user">
+        {usuario ? (
+          <Home_User />
+        ) : (
+          <Home_Admin />
+        )}
+      </section>
+    </div>
+  );
+};
+
+export default Home;
