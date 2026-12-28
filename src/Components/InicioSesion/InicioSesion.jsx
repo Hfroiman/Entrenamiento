@@ -2,6 +2,33 @@ import './InicioSesion.css'
 import { Link, NavLink } from 'react-router-dom'
 
 const InicioSesion = () => {
+    const [mail, setMail] = useEstate("")
+    const [pass, setPass] =useEstate("")
+    const [dni, setDni] = useEstate("")
+
+    const miFormulario =(e)=>{
+        e.PreventDefault();
+
+    }
+    async function ObtenerUsuarios() {
+            try {
+                    const respuesta = await fetch('http://localhost:3000/Usuarios/login',{
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                            body: JSON.stringify("Email":mail, "Password":pass);
+            });
+
+                const data = await respuesta.json();
+
+                console.log(data);
+                setDni(data[0].DNI)
+
+                } catch (error) {
+                    console.log(error);
+                }
+            }
     return (
         <div className="Contenedor-iniciosesion">
             <section className="iniciosesion-img">
@@ -17,7 +44,7 @@ const InicioSesion = () => {
                     </p>
                 </section>
 
-                <form className="iniciosesion-logueo">
+                <form className="iniciosesion-logueo" onSubmit="miFormulario">
                     <label htmlFor="email">Correo electrónico</label>
                     <input
                         id="email"
@@ -26,6 +53,7 @@ const InicioSesion = () => {
                         className="iniciosesion-logueo-email"
                         autoComplete="email"
                         required
+                        onChange={(e)=> setMail(e.target.value)}
                     />
 
                     <label htmlFor="password">Contraseña</label>
@@ -36,6 +64,7 @@ const InicioSesion = () => {
                         className="iniciosesion-logueo-contraseña"
                         autoComplete="current-password"
                         required
+                        onChange={(e)=> setPass(e.target.value)}
                     />
 
                     <div className="iniciosesion-olvidastecontraseña">
