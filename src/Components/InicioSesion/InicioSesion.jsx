@@ -1,34 +1,32 @@
 import './InicioSesion.css'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useContext } from 'react'
+import { CargarDatosDelUsuario } from "../UserContext/UserContext";
 
 const InicioSesion = () => {
+    const navigate = useNavigate();
     const [mail, setMail] = useEstate("")
     const [pass, setPass] =useEstate("")
-    const [dni, setDni] = useEstate("")
 
     const miFormulario =(e)=>{
         e.PreventDefault();
-
+        ObtenerUsuarios();
+        navigate("/Home");
     }
     async function ObtenerUsuarios() {
-            try {
-                    const respuesta = await fetch('http://localhost:3000/Usuarios/login',{
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                            body: JSON.stringify("Email":mail, "Password":pass);
-            });
-
-                const data = await respuesta.json();
-
-                console.log(data);
-                setDni(data[0].DNI)
-
-                } catch (error) {
-                    console.log(error);
-                }
-            }
+        try{
+            const respuesta = await fetch('http://localhost:3000/Usuarios/Login',{
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({"Email": mail, "Password": pass});
+        });
+            const data = await respuesta.json();
+            console.log(data);
+            CargarDatosDelUsuario(data);
+        } catch (error) {
+            console.log(error);
+        }
+    }
     return (
         <div className="Contenedor-iniciosesion">
             <section className="iniciosesion-img">
